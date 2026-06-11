@@ -1,0 +1,82 @@
+[project]
+name = "password-manager"
+version = "1.0.0"
+description = "本地离线密码管理器 — 纯本地运行的桌面端密码管理工具"
+authors = [
+    { name = "Thevasy", email = "13262767196@163.com" }
+]
+requires-python = ">=3.10"
+dependencies = [
+    "PySide6>=6.7.0",
+    "cryptography>=43.0.0",
+    "argon2-cffi>=23.1.0",
+]
+
+[project.scripts]
+password-manager = "password_manager.main:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-cov>=6.0.0",
+    "pytest-qt>=4.4.0",
+    "ruff>=0.9.0",
+    "mypy>=1.14.0",
+    "pyinstaller>=6.0.0",
+    "pyside6-stubs>=6.7.0",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "F",   # pyflakes
+    "I",   # isort
+    "W",   # pycodestyle warnings
+    "UP",  # pyupgrade
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["password_manager"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[[tool.mypy.overrides]]
+module = "cryptography.hazmat.*"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = "argon2.*"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = "PySide6.*"
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = [
+    "-v",
+    "--strict-markers",
+    "--tb=short",
+]
+
+[tool.coverage.run]
+source = ["src/password_manager"]
+omit = ["tests/*", "src/password_manager/ui/*"]
+
+[tool.coverage.report]
+fail_under = 0  # enable later after tests are written
+
+[build-system]
+requires = ["uv_build>=0.10.2,<0.11.0"]
+build-backend = "uv_build"

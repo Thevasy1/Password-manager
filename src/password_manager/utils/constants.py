@@ -1,0 +1,35 @@
+"""应用级常量定义."""
+
+APP_NAME = "Password Manager"
+APP_VERSION = "1.0.0"
+APP_ORG = "LocalVault"
+
+# 数据库
+DB_FILENAME = "data.db"
+
+# 加密参数
+ARGON2_TIME_COST = 3
+ARGON2_MEMORY_COST = 65536  # 64 MB
+ARGON2_PARALLELISM = 4
+ARGON2_SALT_LENGTH = 16
+ARGON2_HASH_LENGTH = 32
+AES_KEY_LENGTH = 32  # AES-256
+AES_NONCE_LENGTH = 12  # GCM 推荐 12 字节
+
+# 备份
+BACKUP_MAGIC = b"PMBK"
+BACKUP_VERSION = b"\x00\x01"
+
+# 剪贴板
+CLIPBOARD_CLEAR_DELAY_MS = 15_000  # 15 秒后自动清空
+
+# 会话
+DEFAULT_AUTO_LOCK_MINUTES = 5
+SESSION_IDLE_CHECK_MS = 1_000  # 每秒检查一次空闲
+
+# 系统预设分类
+SYSTEM_CATEGORIES = [
+    "网站账号",
+    "软件账号",
+    "校园账号",
+]
